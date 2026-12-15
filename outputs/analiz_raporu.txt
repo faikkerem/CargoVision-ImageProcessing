@@ -1,0 +1,31 @@
+CARGOVISION - GORUNTU ISLEME RAPORU
+==================================================
+
+1. GORUNTU BILGILERI
+Orijinal boyut: (1496, 2004, 3)
+Kirpilmis boyut: (1100, 1600, 3)
+Resize boyutu: (400, 400, 3)
+
+2. MORFOLOJIK ISLEMLER
+Orijinal beyaz piksel: 9935
+Erosion 5x5: 3903
+Erosion 9x9: 2179
+Dilation 5x5: 18700
+Dilation 9x9: 25358
+
+3. GURULTU ANALIZI
+Gurultu orani: %5.0
+Temizleme oncesi hata: 4065
+Temizleme sonrasi hata: 4158
+
+4. KARGO HASAR ANALIZI
+Saglam supheli piksel: 576
+Hasarli supheli piksel: 6769
+Saglam supheli alan: %0.36
+Hasarli supheli alan: %4.23
+
+5. SINIRLAMALAR
+Supheli alanlar kesin hasar anlamina gelmez.
+Golgeler ve kutu kenarlari yanlis isaretlenebilir.
+Fotograflara farkli kirpma islemleri uygulanmistir.
+ANN modeli ikinci asamada gelistirilecektir.
