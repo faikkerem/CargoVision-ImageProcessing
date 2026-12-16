@@ -15,8 +15,8 @@ Dilation 9x9: 25358
 
 3. GURULTU ANALIZI
 Gurultu orani: %5.0
-Temizleme oncesi hata: 4065
-Temizleme sonrasi hata: 4158
+Temizleme oncesi hata: 4067
+Temizleme sonrasi hata: 4215
 
 4. KARGO HASAR ANALIZI
 Saglam supheli piksel: 576
