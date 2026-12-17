@@ -1,35 +1,34 @@
-# CargoVision – Akıllı Kargo Hasar Tespit Sistemi
+# CargoVision - Akıllı Kargo Hasar Tespit Sistemi
 
-## 1. Projenin Amacı
+## Projenin Amacı
 
-CargoVision, kargo kutularının görüntü işleme ve yapay sinir ağı algoritmaları kullanılarak sağlam veya hasarlı olarak sınıflandırılmasını amaçlayan bir final projesidir.
+CargoVision, görüntü işleme ve yapay sinir ağı algoritmaları kullanarak kargo kutularının sağlam veya hasarlı olarak sınıflandırılmasını sağlayan bir final projesidir.
 
-Proje Python, NumPy, OpenCV ve Matplotlib kullanılarak geliştirilmiştir. Yapay sinir ağı hazır makine öğrenmesi kütüphaneleri kullanılmadan, matematiksel işlemler temel alınarak sıfırdan kodlanmıştır.
+Proje kapsamında görüntü işleme algoritmaları uygulanmış, NumPy kullanılarak sıfırdan bir yapay sinir ağı geliştirilmiş ve bu sistem masaüstü uygulamasına entegre edilmiştir.
 
-## 2. Kullanılan Teknolojiler
+## Kullanılan Teknolojiler
 
 - Python
 - NumPy
 - OpenCV
 - Matplotlib
+- Jupyter Notebook
+- Tkinter
+- Pillow
 - Git ve GitHub
-- Tkinter (planlanan kullanıcı arayüzü)
 
-## 3. Proje Aşamaları
+## Proje Geliştirme Aşamaları
 
-| Aşama | Açıklama | Durum |
+| Gün | Tarih | Yapılan Çalışma |
 |---|---|---|
-| 01-ImageProcessing | Temel görüntü işleme | Tamamlandı |
-| 02-DamageDetection | Yapay sinir ağı ve hasar sınıflandırması | Tamamlandı |
-| 03-App | Masaüstü kullanıcı arayüzü | Geliştirilecek |
+| 1. Gün | 15.12.2026 | Görüntü işleme algoritmaları |
+| 2. Gün | 16.12.2026 | Yapay sinir ağı ve model eğitimi |
+| 3. Gün | 17.12.2026 | Masaüstü uygulaması ve bölge analizi |
 
-## 4. Görüntü İşleme
+## 1. Görüntü İşleme
 
-Birinci aşamada aşağıdaki görüntü işleme yöntemleri uygulanmıştır:
-
-- Görüntülerin matris olarak okunması
-- BGR ve RGB renk dönüşümleri
-- Piksel analizi
+- Görüntü okuma ve matris analizi
+- RGB ve BGR dönüşümleri
 - Grayscale
 - Cropping
 - Resize ve Lanczos interpolasyonu
@@ -37,80 +36,60 @@ Birinci aşamada aşağıdaki görüntü işleme yöntemleri uygulanmıştır:
 - Normalizasyon
 - Binary Thresholding
 - Salt and Pepper Noise
-- Erosion
-- Dilation
-- Opening
-- Closing
+- Erosion ve Dilation
+- Opening ve Closing
 - Sentetik görüntü oluşturma
 - Boolean Masking
-- Şüpheli hasar bölgelerinin işaretlenmesi
-
-### Görüntü İşleme Sonuçları
+- Renkli bölge işaretleme
 
 ![Görüntü İşleme](01-ImageProcessing/outputs/01_temel_goruntu_isleme.png)
 
 ![Hasar Analizi](01-ImageProcessing/outputs/07_hasar_analizi.png)
 
-## 5. Yapay Sinir Ağı (ANN)
+Görüntü işleme çalışmaları Jupyter Notebook içerisinde kodları ve görsel çıktılarıyla birlikte incelenebilir.
 
-İkinci aşamada kargo fotoğraflarından sayısal özellikler çıkarılmış ve bu özellikler yapay sinir ağının eğitilmesinde kullanılmıştır.
+## 2. Yapay Sinir Ağı
+
+Yapay sinir ağı, hazır makine öğrenmesi kütüphaneleri kullanılmadan NumPy ile geliştirilmiştir.
 
 ### Veri Seti
 
 - 6 sağlam kargo fotoğrafı
 - 6 hasarlı kargo fotoğrafı
 - 10 eğitim fotoğrafı
-- 2 test fotoğrafı
-- 2 ek değerlendirme fotoğrafı
-
-Sağlam kargolar 0, hasarlı kargolar 1 olarak etiketlenmiştir.
-
-### Geliştirilmiş Görüntü Ön İşleme
-
-- 128 × 128 görüntü boyutlandırma
-- En-boy oranının korunması
-- Gri tonlama ve normalizasyon
-- Otsu Thresholding
-- Dinamik eşikleme
-- Morphological Closing
-- Kontur analizi
-- Arka plan ayırma
-
-![Görüntü Ön İşleme](02-DamageDetection/preprocessing_result.png)
-
-![Kargo Maskeleme](02-DamageDetection/mask_result.png)
+- 2 başlangıç test fotoğrafı
+- 2 ek geliştirme fotoğrafı
+- 6 yeni değerlendirme fotoğrafı
 
 ### Özellik Çıkarımı
 
-V2 modelinde her görüntüden altı sayısal özellik çıkarılmaktadır:
+Her görüntüden altı sayısal özellik çıkarılmaktadır:
 
 1. Ortalama parlaklık
 2. Standart sapma
 3. Koyu piksel oranı
 4. Kenar yoğunluğu
 5. Ortalama gradyan büyüklüğü
-6. Solidity (şekil doluluk oranı)
+6. Solidity
 
-Özellikler, eğitim verilerinden hesaplanan ortalama ve standart sapma değerleri kullanılarak standartlaştırılmıştır.
+### ANN Mimarisi
 
-### Yapay Sinir Ağı Mimarisi
-
-| Katman | Nöron Sayısı | Aktivasyon Fonksiyonu |
+| Katman | Nöron Sayısı | Aktivasyon |
 |---|---:|---|
-| Giriş katmanı | 6 | - |
-| Gizli katman | 4 | ReLU |
-| Çıkış katmanı | 1 | Sigmoid |
+| Giriş | 6 | - |
+| Gizli | 4 | ReLU |
+| Çıkış | 1 | Sigmoid |
 
 Toplam öğrenilebilir parametre sayısı: 33
 
 ### Eğitim Algoritmaları
 
 - Weight ve Bias Initialization
-- ReLU Activation Function
-- Sigmoid Activation Function
 - Forward Propagation
-- Binary Cross Entropy Loss
 - Backward Propagation
+- ReLU
+- Sigmoid
+- Binary Cross Entropy Loss
 - Gradient Descent
 
 ### Eğitim Parametreleri
@@ -119,52 +98,95 @@ Toplam öğrenilebilir parametre sayısı: 33
 |---|---|
 | Epoch | 5000 |
 | Learning Rate | 0.01 |
-| Loss Function | Binary Cross Entropy |
-| Optimizer | Gradient Descent |
 | Random Seed | 42 |
 | Karar Eşiği | 0.5 |
 
-## 6. Model Geliştirme Sonuçları
+### Model Karşılaştırması
 
-İlk modelin sınıflandırma performansını iyileştirmek amacıyla görüntü ön işleme, arka plan ayırma ve özellik çıkarımı yöntemleri geliştirilmiştir. Daha sonra eğitim süresi artırılmıştır.
-
-| Ölçüm | V1 | V2 (1000 Epoch) | V2 (5000 Epoch) |
+| Ölçüm | V1 | V2 - 1000 Epoch | V2 - 5000 Epoch |
 |---|---:|---:|---:|
 | Eğitim başarısı | %90 | %80 | %100 |
-| Test başarısı | %50 | %100 | %100 |
-| Ek fotoğraflardaki başarı | %0 | %50 | %100 |
+| Başlangıç test başarısı | %50 | %100 | %100 |
+| Ek geliştirme fotoğrafları | %0 | %50 | %100 |
 | Eğitim Loss | 0.434670 | 0.507819 | 0.152403 |
 | Test Loss | 0.686708 | 0.444769 | 0.143726 |
 
-### Eğitim Grafikleri
+Başlangıç testleri model geliştirme sırasında tekrar kullanıldığı için bağımsız performans ölçümü olarak değerlendirilmemelidir.
 
-**V1 Modeli**
+### Eğitim Grafiği
 
-![V1 Eğitim Grafiği](02-DamageDetection/training_loss.png)
+![ANN Eğitim Grafiği](02-DamageDetection/training_loss_v2.png)
 
-**V2 Modeli**
+### Kargo Maskeleme
 
-![V2 Eğitim Grafiği](02-DamageDetection/training_loss_v2.png)
+![Kargo Maskesi](02-DamageDetection/mask_result.png)
 
-### Nihai Modelin Ek Fotoğraf Sonuçları
+## 3. Masaüstü Uygulaması
 
-| Fotoğraf | Model Tahmini | Hasar Tahmin Skoru |
-|---|---|---:|
-| yeni_hasarli.jpg | Hasarlı | %91,76 |
-| yeni_saglam.jpg | Sağlam | %15,42 |
+Tkinter kullanılarak geliştirilen masaüstü uygulaması, görüntü işleme algoritmaları ile eğitilmiş yapay sinir ağını bir araya getirmektedir.
 
-## 7. Proje Dosya Yapısı
+### Uygulama Özellikleri
+
+- Bilgisayardan fotoğraf seçme
+- Orijinal görüntüyü gösterme
+- Otomatik görüntü ön işleme
+- Yapay sinir ağı ile sınıflandırma
+- Hasar ve sağlam sınıf tahmin skorları
+- Şüpheli hasar maskesi oluşturma
+- Şüpheli bölgeleri kırmızıyla işaretleme
+- Dikdörtgen ile bölge gösterimi
+- Sağlam kargolarda yeşil çerçeve
+- Hasarlı kargolarda kırmızı çerçeve
+
+### Bölge Tespit Algoritması
+
+- Orantılı görüntü boyutlandırma
+- Grayscale
+- Gaussian Blur
+- Arka plan maskeleme
+- Dinamik eşikleme
+- Morfolojik işlemler
+- Kontur analizi
+- Küçük bölgelerin filtrelenmesi
+- Renkli maskeleme
+
+Bölge analizi, yapay sinir ağı hasarlı sınıf tahmini yaptığında uygulanmaktadır.
+
+## 4. Yeni Fotoğraflarla Değerlendirme
+
+Model yeniden eğitilmeden üç sağlam ve üç hasarlı kargo fotoğrafıyla değerlendirilmiştir.
+
+| Fotoğraf | Gerçek Durum | Model Tahmini | Hasar Tahmin Skoru | Sonuç |
+|---|---|---|---:|---|
+| hsr1.jpg | Hasarlı | Hasarlı | %91.99 | Doğru |
+| hsr2.jpg | Hasarlı | Hasarlı | %91.99 | Doğru |
+| hsr3.jpg | Hasarlı | Hasarlı | %85.15 | Doğru |
+| sgl1.jpg | Sağlam | Sağlam | %0.90 | Doğru |
+| sgl2.jpg | Sağlam | Sağlam | %10.30 | Doğru |
+| sgl3.jpg | Sağlam | Hasarlı | %91.99 | Yanlış |
+
+### Değerlendirme Sonucu
+
+- Toplam fotoğraf: 6
+- Doğru tahmin: 5
+- Yanlış tahmin: 1
+- Sınıflandırma başarısı: %83.33
+
+Hasarlı kargoların tamamı doğru sınıflandırılmıştır. Karmaşık arka plana sahip bir sağlam kargo fotoğrafı yanlış sınıflandırılmıştır.
+
+Bu başarı oranı yalnızca kullanılan altı değerlendirme fotoğrafına aittir.
+
+## 5. Proje Dosya Yapısı
 
 ```text
 CargoVision-ImageProcessing/
 ├── 01-ImageProcessing/
 │   ├── images/
 │   ├── outputs/
+│   ├── image_processing.ipynb
 │   └── main.py
 ├── 02-DamageDetection/
 │   ├── dataset/
-│   │   ├── saglam/
-│   │   └── hasarli/
 │   ├── models/
 │   ├── test_images/
 │   ├── image_utils.py
@@ -176,63 +198,68 @@ CargoVision-ImageProcessing/
 │   ├── predict.py
 │   └── predict_v2.py
 ├── 03-App/
+│   ├── app.py
+│   └── damage_region.py
 ├── .gitignore
 ├── README.md
 └── requirements.txt
 ```
 
-## 8. Kurulum ve Çalıştırma
-
-Gerekli kütüphanelerin kurulması:
+## 6. Kurulum
 
 ```bash
+git clone https://github.com/faikkerem/CargoVision-ImageProcessing.git
+cd CargoVision-ImageProcessing
+python -m venv .venv
+```
+
+Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
-Birinci aşamanın çalıştırılması:
+### Görüntü İşleme
 
 ```bash
-cd 01-ImageProcessing
-python main.py
+python 01-ImageProcessing/main.py
 ```
 
-İkinci aşamanın çalıştırılması:
+Bu aşama ayrıca ilgili Jupyter Notebook dosyası üzerinden çalıştırılabilir. Python dosyasını çalıştırırken gerekirse önce `01-ImageProcessing` klasörüne geçilmelidir.
+
+### Model Eğitimi
 
 ```bash
-cd 02-DamageDetection
-python train_v2.py
+python 02-DamageDetection/train_v2.py
 ```
 
-Kaydedilmiş model ile yeniden eğitim yapmadan tahmin gerçekleştirilmesi:
+### Model Tahmini
 
 ```bash
-python predict_v2.py
+python 02-DamageDetection/predict_v2.py
 ```
 
-Komutlar ilgili proje klasöründen ve uygun Python ortamından çalıştırılmalıdır.
+### Masaüstü Uygulaması
 
-## 9. Projenin Sınırlılıkları
+```bash
+python 03-App/app.py
+```
 
-Bu proje eğitim amaçlı bir prototiptir.
+Masaüstü uygulaması mevcut eğitilmiş modeli kullanmaktadır. Uygulamayı çalıştırmak için modelin yeniden eğitilmesi gerekmez.
 
-- Veri seti sınırlı sayıda fotoğraftan oluşmaktadır.
-- Işık, gölge ve karmaşık arka planlar tahmin sonuçlarını etkileyebilir.
-- Arka plan ayırma algoritması her görüntüde kusursuz çalışmayabilir.
-- Değerlendirme fotoğrafları model geliştirme sırasında tekrar kullanılmıştır.
-- Elde edilen %100 başarı, bağımsız ve geniş kapsamlı bir test başarısı anlamına gelmemektedir.
-- Hasar tahmin skoru, kutunun fiziksel hasar yüzdesini ifade etmemektedir.
+## 7. Projenin Sınırlılıkları
 
-## 10. Gelecek Geliştirmeler
+- Model sınırlı sayıda fotoğrafla eğitilmiştir.
+- Karmaşık arka planlar, gölgeler ve ışık değişimleri tahmin sonuçlarını etkileyebilir.
+- Kargo bantları ve etiketler yanlışlıkla şüpheli bölge olarak işaretlenebilir.
+- Bölge analizi kesin hasar tespiti değil, görüntü işleme tabanlı şüpheli bölge tespitidir.
+- Model sağlam tahmini yaptığında bölge analizi uygulanmaz.
+- Tahmin skorları kutunun fiziksel hasar yüzdesini ifade etmez.
+- Proje eğitim amaçlı bir prototiptir.
 
-- Tkinter ile masaüstü kullanıcı arayüzü
-- Kullanıcı tarafından fotoğraf seçilmesi
-- Otomatik kargo sınıflandırması
-- Görsel analiz sonuçlarının gösterilmesi
-- Veri setinin genişletilmesi
-- Bağımsız test verileriyle model performansının değerlendirilmesi
-
-## 11. Geliştirici
+## Geliştirici
 
 GitHub: [faikkerem](https://github.com/faikkerem)
 
-CargoVision – Görüntü İşleme ve Yapay Sinir Ağları Final Projesi
+CargoVision - Görüntü İşleme ve Yapay Sinir Ağları Final Projesi
